@@ -1,0 +1,23 @@
+version: 2
+models:
+  - name: repo_activity
+    description: One row per tracked repo with activity counts and bus-factor proxy.
+    columns:
+      - name: repo
+        tests: [unique, not_null]
+  - name: repo_vulnerabilities
+    description: One row per tracked repo with vulnerability counts as of the end of the activity window.
+    columns:
+      - name: repo
+        tests: [unique, not_null]
+  - name: repo_risk
+    description: One row per tracked repo with a documented 0-100 risk score and a confidence value.
+    columns:
+      - name: repo
+        tests: [unique, not_null]
+      - name: risk_band
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [high, medium, low, insufficient data]

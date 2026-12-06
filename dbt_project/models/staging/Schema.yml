@@ -15,3 +15,20 @@ models:
         tests: [not_null]
       - name: created_at
         tests: [not_null]
+  - name: stg_seed_repos
+    description: The repos we track, one row per repo (lowercase).
+    columns:
+      - name: repo
+        tests: [unique, not_null]
+  - name: stg_osv_packages
+    description: One row per package whose OSV vulnerability file was fetched.
+    columns:
+      - name: package
+        tests: [unique, not_null]
+  - name: stg_osv_vulns
+    description: One row per package and vulnerability. Withdrawn records removed.
+    columns:
+      - name: vuln_id
+        tests: [not_null]
+      - name: package
+        tests: [not_null]

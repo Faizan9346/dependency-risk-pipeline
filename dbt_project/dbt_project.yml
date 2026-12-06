@@ -3,7 +3,27 @@ version: "1.0.0"
 config-version: 2
 profile: dependency_risk
 model-paths: ["models"]
+test-paths: ["tests"]
+
+vars:
+  # Risk score settings (see models/marts/repo_risk.sql)
+  weight_vuln: 0.5
+  weight_concentration: 0.3
+  weight_inactivity: 0.2
+  pts_unfixed: 30              # points per vulnerability with no fix listed
+  pts_recent: 5                # points per vulnerability published in the last 365 days
+  pts_recent_high_critical: 5  # extra points if that vulnerability is HIGH or CRITICAL
+  min_commits: 10              # below this, no concentration score
+  min_window_days: 3           # below this, no inactivity score
+  min_confidence: 0.7          # below this, no risk score at all
+
 models:
   dependency_risk:
+    # Staging reads files with paths relative to this folder. As views, those paths
+    # would break when queried from anywhere else, so we store them as tables.
     staging:
+      +materialized: table
+    intermediate:
       +materialized: view
+    marts:
+      +materialized: table
