@@ -65,3 +65,10 @@ Notes written after Days 1 and 2. From now on I update this file as I go.
 - Many tiny Parquet files (one per hour) is the "small files problem". Consider
   compacting later.
 - payload kept as raw JSON text. Parsed per event type in the next layer.
+## Data window (check_window.py)
+- First run covered 2024-01-15 00:00 to about 15:58 UTC, about 16 hours.
+- 530 events across 70 repos (about 1.5 events per repo). Too thin for
+  bus factor trends.
+- 66 repos in repo_activity vs 70 here: the mart drops bot-only repos.
+- Decision: extend the window to at least 3 days before trusting any score.
+- Note: terminal shows local time (+05:30); data is stored in UTC.
