@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: stg_events
+    description: One row per GitHub event for the seed repos (4 event types).
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+      - name: event_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [PushEvent, PullRequestEvent, IssuesEvent, ReleaseEvent]
+      - name: repo
+        tests: [not_null]
+      - name: created_at
+        tests: [not_null]
